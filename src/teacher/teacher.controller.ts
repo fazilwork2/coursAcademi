@@ -19,14 +19,16 @@ import { LoginTeacherDto } from './Dto/login.Teacher.Dto';
 import { AuthGuard } from '../auth.guard';
 import { RolesGuard } from 'src/roles/RolesGuard';
 import { Roles } from 'src/roles/decorators';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiTags('Teacher')
 @Controller('Teacher')
 export class TeacherController {
   constructor(private readonly teacherService: TeacherService) {}
 
   @Post('create')
   @UseGuards(AuthGuard, RolesGuard)
-@Roles('admin')
+  @Roles('admin')
   @UseInterceptors(
     FileInterceptor('photo', {
       storage: diskStorage({
@@ -39,6 +41,9 @@ export class TeacherController {
       }),
     }),
   )
+  @ApiOperation({ summary: 'Создать учителя' })
+  @ApiResponse({ status: 201, description: 'Учитель успешно создан' })
+  @ApiBearerAuth()
   createTeacher(
     @Body() Dto: CreateTeacherDto,
     @UploadedFile() photo: Express.Multer.File,
@@ -48,22 +53,30 @@ export class TeacherController {
 
   @Post('login')
   @UseGuards(AuthGuard, RolesGuard)
-@Roles('admin')
+  @Roles('admin')
+  @ApiOperation({ summary: 'Вход учителя' })
+  @ApiResponse({ status: 200, description: 'Успешный вход' })
+  @ApiBearerAuth()
   teacherLogin(@Body() Dto: LoginTeacherDto, @Res() res) {
     return this.teacherService.teacherLogin(Dto, res);
   }
 
-
   @Post('logout')
   @UseGuards(AuthGuard, RolesGuard)
-@Roles('admin')
-  teacherLogOut(@Res({ passthrough: true }) res: Response,@Req() req) {
-    return this.teacherService.teacherLogOut(res,req);
+  @Roles('admin')
+  @ApiOperation({ summary: 'Выход учителя' })
+  @ApiResponse({ status: 200, description: 'Успешный выход' })
+  @ApiBearerAuth()
+  teacherLogOut(@Res({ passthrough: true }) res: Response, @Req() req) {
+    return this.teacherService.teacherLogOut(res, req);
   }
 
- @Get('getAllTeacher')
- @UseGuards(AuthGuard, RolesGuard)
-@Roles('admin')
+  @Get('getAllTeacher')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiOperation({ summary: 'Получить всех учителей' })
+  @ApiResponse({ status: 200, description: 'Список учителей' })
+  @ApiBearerAuth()
   async getAllTeacher(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
@@ -71,10 +84,13 @@ export class TeacherController {
     return this.teacherService.getAllTeacher(Number(page), Number(limit));
   }
 
-  @Get("getAllcount")
+  @Get('getAllcount')
   @UseGuards(AuthGuard, RolesGuard)
-@Roles('admin')
-  getAllCount(){
-    return this.teacherService.getAllCount()
+  @Roles('admin')
+  @ApiOperation({ summary: 'Получить количество учителей' })
+  @ApiResponse({ status: 200, description: 'Количество учителей' })
+  @ApiBearerAuth()
+  getAllCount() {
+    return this.teacherService.getAllCount();
   }
 }
