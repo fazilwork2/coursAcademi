@@ -8,6 +8,8 @@ import { Teacher } from './teacher/model/teacher.model';
 import { Student } from './student/model/student.model';
 import { Cours } from './cours/model/cours.model';
 import { CourseStudent } from './cours/model/coursStudent.model';
+import { Admin } from './admin/model/teacher.model';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -18,9 +20,9 @@ import { CourseStudent } from './cours/model/coursStudent.model';
       username: 'postgres',
       password: 'ardaa4gg',
       database: 'academia',
-      models: [Teacher,Student,Cours,CourseStudent],
+      models: [Teacher,Student,Cours,CourseStudent,Admin],
 
-      sync:{alter:true},
+      sync:{force:true},
       synchronize: true,
       autoLoadModels: true,
       logging:false
@@ -32,6 +34,7 @@ import { CourseStudent } from './cours/model/coursStudent.model';
     StudentModule,
     TeacherModule,
     CoursModule,
+    AdminModule
   ]
 })
 export class AppModule {}

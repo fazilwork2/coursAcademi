@@ -16,6 +16,10 @@ export class Teacher extends Model {
   @Column
   declare lastname: string;
 
+  @Column({ type: DataType.STRING, defaultValue: 'teacher' })
+role: string;
+
+
   @Column
   declare tel_number: string;
 

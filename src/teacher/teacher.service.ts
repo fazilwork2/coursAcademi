@@ -72,11 +72,14 @@ export class TeacherService {
       { where: { id: teacher.id } },
     );
 
-    const payload = {
-      firstname: teacher.firstname,
-      lastname: teacher.lastname,
-      tel_number,
-    };
+const payload = {
+  id: teacher.id,
+  firstname: teacher.firstname,
+  lastname: teacher.lastname,
+  tel_number: teacher.tel_number,
+  role: teacher.role
+};
+
 
     const acces_token = await this.jwtServise.signAsync(payload);
 

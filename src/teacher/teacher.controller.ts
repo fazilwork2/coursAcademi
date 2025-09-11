@@ -17,12 +17,16 @@ import { diskStorage } from 'multer';
 import { extname } from 'path';
 import { LoginTeacherDto } from './Dto/login.Teacher.Dto';
 import { AuthGuard } from '../auth.guard';
+import { RolesGuard } from 'src/roles/RolesGuard';
+import { Roles } from 'src/roles/decorators';
 
 @Controller('Teacher')
 export class TeacherController {
   constructor(private readonly teacherService: TeacherService) {}
 
   @Post('create')
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   @UseInterceptors(
     FileInterceptor('photo', {
       storage: diskStorage({
@@ -43,17 +47,23 @@ export class TeacherController {
   }
 
   @Post('login')
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   teacherLogin(@Body() Dto: LoginTeacherDto, @Res() res) {
     return this.teacherService.teacherLogin(Dto, res);
   }
 
-  @UseGuards(AuthGuard)
+
   @Post('logout')
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   teacherLogOut(@Res({ passthrough: true }) res: Response,@Req() req) {
     return this.teacherService.teacherLogOut(res,req);
   }
 
  @Get('getAllTeacher')
+ @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   async getAllTeacher(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
@@ -62,6 +72,8 @@ export class TeacherController {
   }
 
   @Get("getAllcount")
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   getAllCount(){
     return this.teacherService.getAllCount()
   }

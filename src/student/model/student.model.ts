@@ -53,6 +53,9 @@ export class Student extends Model {
   declare password: string;
 
 
+  @Column({ type: DataType.STRING, defaultValue: 'student' })
+role: string;
+
 
 
   @BelongsToMany(() => Cours, () => CourseStudent)

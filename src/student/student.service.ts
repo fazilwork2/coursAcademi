@@ -105,6 +105,7 @@ export class StudentService {
       firstname: student.firstname,
       lastname: student.lastname,
       tel_number,
+      role:student.role
     };
 
     const acces_token = await this.jwtServise.signAsync(payload);

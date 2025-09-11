@@ -19,6 +19,8 @@ import { StudentService } from './student.service';
 import { LogintudentDto } from './Dto/login.Teacher.Dto';
 import { AuthGuard } from 'src/auth.guard';
 import { AddStudentDto } from 'src/cours/dto/cours.addStudent.dto';
+import { RolesGuard } from 'src/roles/RolesGuard';
+import { Roles } from 'src/roles/decorators';
 
 
 @Controller('Student')
@@ -26,6 +28,8 @@ export class StudentController {
   constructor(private readonly StudentService: StudentService) {}
 
   @Post('create')
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   @UseInterceptors(
     FileInterceptor('photo', {
       storage: diskStorage({
@@ -46,6 +50,7 @@ export class StudentController {
   }
 
   @Post('login')
+
   StudentLogin(@Body() Dto: LogintudentDto, @Res() res) {
     return this.StudentService.studentLogin(Dto, res);
   }
@@ -57,6 +62,8 @@ export class StudentController {
   }
 
  @Get('getAll')
+ @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   async getAllTeacher(
     @Query('page') page: number = 1,
     @Query('limit') limit: number = 10,
@@ -65,21 +72,29 @@ export class StudentController {
   }
 
   @Get("getAllCount")
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   getAllStudentCount(){
     return this.StudentService.getAllStudentCount()
   }
 
   @Get("countEnded")
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   studingEnd(){
     return this.StudentService.studingEnd()
   }
 
   @Post("outTheCours")
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   remoutStudent(@Body() AddStudentDto:AddStudentDto){
     return this.StudentService.remoutStudent(AddStudentDto)
   }
 
   @Get("mothInStatik")
+  @UseGuards(AuthGuard, RolesGuard)
+@Roles('admin')
   getcomeLeaveInMonth(){
     return this.StudentService.getStatsForLastFiveMonths()
   }
