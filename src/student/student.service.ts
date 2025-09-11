@@ -73,7 +73,7 @@ export class StudentService {
     });
 
     return {
-      message: 'techer is created',
+      message: 'student is created',
       studentcreated,
     };
   }

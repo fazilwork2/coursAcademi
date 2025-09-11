@@ -24,7 +24,7 @@ export class CoursService {
   });
 
   return {
-    message: 'finded teachers',
+    message: 'finded cours',
     total: count,
     page,                        
     lastPage: Math.ceil(count / limit), 
@@ -74,7 +74,6 @@ async addStudent(addStudentDto: AddStudentDto) {
   return { message: 'Student added to course' };
 }
 async getCourseWithStudents(findeCurseDto:FindeCurseDto) {
-  console.log("lama");
   
   const {courseId} = findeCurseDto
   const course = await this.coursmodel.findOne({

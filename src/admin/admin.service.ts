@@ -51,7 +51,7 @@ export class adminService {
     });
 
     return {
-      message: 'techer is created',
+      message: 'admin is created',
       admincreated,
     };
   }
